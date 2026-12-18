@@ -7,7 +7,7 @@ import java.util.ArrayList;
 import java.util.List;
 
 /**
- * A fleet of ships placed on a {@value IFleet#BOARD_SIZE}x{@value IFleet#BOARD_SIZE} board.
+ - A fleet of ships placed on a 10x10 ({@link IFleet#BOARD_SIZE}) board.
  * <p>
  * Ships are only accepted if they fit entirely inside the board and do not
  * touch (or overlap) any ship already in the fleet. The fleet also offers
