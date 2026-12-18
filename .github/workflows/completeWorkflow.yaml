@@ -55,24 +55,26 @@ jobs:
             -Dsonar.host.url=https://sonarcloud.io \
             -Dsonar.organization=lei-122708 \
             -Dsonar.projectKey=LEI-122708_DiscoveriesBattleshipGame \
-            -Dsonar.qualitygate.wait=false
+            -Dsonar.qualitygate.wait=true
 
       # 6. Construir a imagem Docker
       - name: 6. Build Docker image
-        run: docker build -t ${{ secrets.DOCKERHUB_USERNAME }}/battleship-game:latest .
+        env:
+          DOCKERHUB_USERNAME: ${{ secrets.DOCKERHUB_USERNAME }}
+        run: docker build -t "$DOCKERHUB_USERNAME/battleship-game:latest" .
 
       # 7. Publicar a imagem no Docker Hub
       - name: 7a. Set up Docker Buildx
-        uses: docker/setup-buildx-action@v3
+        uses: docker/setup-buildx-action@8d2750c68a42422c14e847fe6c8ac0403b4cbd6f # v3
 
       - name: 7b. Login to Docker Hub
-        uses: docker/login-action@v3
+        uses: docker/login-action@c94ce9fb468520275223c153574b00df6fe4bcc9 # v3
         with:
           username: ${{ secrets.DOCKERHUB_USERNAME }}
           password: ${{ secrets.DOCKERHUB_TOKEN }}
 
       - name: 7c. Push Docker image to Docker Hub
-        uses: docker/build-push-action@v6
+        uses: docker/build-push-action@10e90e3645eae34f1e60eeb005ba3a3d33f178e8 # v6
         with:
           context: .
           push: true
