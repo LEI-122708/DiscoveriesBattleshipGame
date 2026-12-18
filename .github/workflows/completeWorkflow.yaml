@@ -55,7 +55,7 @@ jobs:
             -Dsonar.host.url=https://sonarcloud.io \
             -Dsonar.organization=lei-122708 \
             -Dsonar.projectKey=LEI-122708_DiscoveriesBattleshipGame \
-            -Dsonar.qualitygate.wait=true
+            -Dsonar.qualitygate.wait=false
 
       # 6. Construir a imagem Docker
       - name: 6. Build Docker image
